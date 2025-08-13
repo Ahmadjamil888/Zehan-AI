@@ -6,7 +6,7 @@ A Pakistani AI assistant powered by `openai/gpt-oss-120b`, developed by the Zeha
 
 - 🇵🇰 Pakistani AI Assistant with cultural identity
 - 🚀 FastAPI backend with CORS support for Next.js
-- 🌐 Ready for Render deployment
+- 🌐 Ready for Railway deployment
 - 📱 Optimized for frontend integration
 - ⚡ No training required - ready to use
 
@@ -15,7 +15,8 @@ A Pakistani AI assistant powered by `openai/gpt-oss-120b`, developed by the Zeha
 ```
 ├── main.py              # FastAPI backend server
 ├── requirements.txt     # Python dependencies
-├── render.yaml         # Render deployment config
+├── Procfile            # Railway deployment config
+├── railway.json        # Railway configuration
 └── README.md           # This file
 ```
 
@@ -97,7 +98,7 @@ The API will be available at `http://localhost:8000`
 // api/chat.js
 export async function sendMessage(prompt) {
   try {
-    const response = await fetch('https://your-render-app.onrender.com/api/chat', {
+    const response = await fetch('https://your-app.up.railway.app/api/chat', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -170,25 +171,26 @@ export default function Chat() {
 }
 ```
 
-## Deployment on Render
+## Deployment on Railway
 
-### 1. Create Render Account
-Sign up at [render.com](https://render.com)
+### 1. Create Railway Account
+Sign up at [railway.app](https://railway.app)
 
 ### 2. Deploy Steps
 
-1. **Connect your repository** to Render
-2. **Create a new Web Service**
-3. **Configure the service:**
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `uvicorn main:app --host 0.0.0.0 --port $PORT`
-   - **Environment:** Python 3.9+
+1. **Connect your GitHub repository** to Railway
+2. **Create a new project** from GitHub repo
+3. **Railway will auto-detect** the Python app and deploy using:
+   - `Procfile` for the start command
+   - `railway.json` for configuration
+   - `requirements.txt` for dependencies
 
 ### 3. Environment Variables (Optional)
 
-Set these in Render dashboard if needed:
+Set these in Railway dashboard if needed:
 - `HUGGINGFACE_TOKEN` - For private model access (if required)
 - `CORS_ORIGINS` - Comma-separated list of allowed origins for CORS
+- `PORT` - Railway sets this automatically
 
 ## Local Development
 
@@ -233,10 +235,9 @@ The model uses the following default settings:
 
 ### System Requirements
 
-- **RAM:** 16GB+ recommended
-- **GPU:** NVIDIA GPU with 8GB+ VRAM (optional but recommended)
-- **Storage:** 50GB+ free space for model files
+- **RAM:** 8GB+ recommended for Railway deployment
 - **Python:** 3.8+
+- **Internet:** Stable connection for model download on first run
 
 ## Contributing
 
